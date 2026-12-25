@@ -61,6 +61,15 @@ To make the "Buy Course" button work securely.
     npx supabase functions deploy verify-payment --project-ref uopitdnufrnxkhhhdtxk --no-verify-jwt
     ```
 
+3.  **Google Pay (optional, paid out to the same PayPal account):**
+    - In the PayPal Developer Dashboard, open **Apps & Credentials > Live > your app > Features** and turn on **Google Pay**.
+    - `PAYPAL_CLIENT_ID` above must be the same ID as in `lib/paypal.ts`.
+    - Deploy the function:
+    ```bash
+    npx supabase functions deploy google-pay --project-ref uopitdnufrnxkhhhdtxk --no-verify-jwt
+    ```
+    The button stays hidden until all of this is in place and the buyer's device supports Google Pay.
+
 ## Step 5: Run the App
 Now you can start the local development server.
 
