@@ -5,6 +5,7 @@ import './index.css';
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { AuthProvider } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
+import { PAYPAL_CLIENT_ID } from './lib/paypal';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -15,7 +16,7 @@ const root = ReactDOM.createRoot(rootElement);
 
 // Global PayPal Configuration (UPDATED WITH NEW LIVE ID)
 const initialOptions = {
-    "clientId": "AaujLBv8lMdwL39whBR3fTqoAmQasgBJuUEenc9sOH5PfA1XAehif-IMqPWMllk5YBxlPc4z7sKcw_EV",
+    "clientId": PAYPAL_CLIENT_ID,
     "currency": "USD",
     "intent": "capture",
 };

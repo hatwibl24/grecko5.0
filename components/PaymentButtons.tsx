@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js";
 import { Loader2, AlertCircle, CheckCircle2, Gift } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { GooglePayButton } from './GooglePayButton';
 
 interface PaymentButtonsProps {
   courseId: string;
@@ -96,6 +97,17 @@ export const PaymentButtons: React.FC<PaymentButtonsProps> = ({ courseId, userId
                 <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
                 </div>
             )}
+
+            {/* Google Pay (also paid out to PayPal). Hidden when not supported. */}
+            <GooglePayButton
+                courseId={courseId}
+                price={numericPrice}
+                onError={setError}
+                onSuccess={() => {
+                    setSuccess(true);
+                    if (onSuccess) onSuccess();
+                }}
+            />
 
             {/* PayPal Buttons */}
             {!loading && (
