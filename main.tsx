@@ -38,7 +38,11 @@ root.render(
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
-      .then(() => console.log('[Grecko] PWA ready'))
+      .then((registration) => {
+        console.log('[Grecko] PWA ready');
+        // Browsers can keep an old sw.js for a long time, so ask for the latest one on each visit.
+        return registration.update();
+      })
       .catch((err) => console.log('[Grecko] SW failed:', err));
   });
 }
