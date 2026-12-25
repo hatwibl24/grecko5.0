@@ -116,6 +116,8 @@ export const PaymentButtons: React.FC<PaymentButtonsProps> = ({ courseId, userId
                 createOrder={(data, actions) => {
                     return actions.order.create({
                     intent: "CAPTURE",
+                    // Courses are digital, so don't ask the buyer for a delivery address.
+                    application_context: { shipping_preference: "NO_SHIPPING" },
                     purchase_units: [
                         {
                         amount: { 
