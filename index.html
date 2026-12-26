@@ -48,7 +48,13 @@
     <script async src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio" onload="applyTailwindConfig()"></script>
 </head>
   <body class="bg-slate-950 text-slate-50 antialiased selection:bg-primary selection:text-white">
-    <div id="root"></div>
+    <!-- Shown until the app has downloaded, so a slow connection never looks like a blank page. -->
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#020617;color:#f8fafc;font-family:sans-serif">
+        <strong style="font-size:28px;letter-spacing:4px">GRECKO</strong>
+        <span style="color:#94a3b8">Opening, please wait...</span>
+      </div>
+    </div>
     
     <!-- Points to main.tsx in the root folder -->
     <script type="module" src="/main.tsx"></script>
