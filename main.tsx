@@ -6,6 +6,14 @@ import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { AuthProvider } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { PAYPAL_CLIENT_ID } from './lib/paypal';
+import { ErrorBoundary } from './components/ErrorBoundary';
+
+const crashScreen = (
+  <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center gap-4 p-6 text-center">
+    <p className="text-lg font-semibold">Grecko ran into a problem.</p>
+    <button onClick={() => window.location.reload()} className="px-6 py-3 rounded-xl bg-blue-600 font-semibold">Reload</button>
+  </div>
+);
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -23,14 +31,16 @@ const initialOptions = {
 
 root.render(
   <React.StrictMode>
-    <AuthProvider>
-      <ToastProvider>
-        {/* The provider now uses your verified new account ID */}
-        <PayPalScriptProvider options={initialOptions}>
-          <App />
-        </PayPalScriptProvider>
-      </ToastProvider>
-    </AuthProvider>
+    <ErrorBoundary fallback={crashScreen}>
+      <AuthProvider>
+        <ToastProvider>
+          {/* The provider now uses your verified new account ID */}
+          <PayPalScriptProvider options={initialOptions}>
+            <App />
+          </PayPalScriptProvider>
+        </ToastProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   </React.StrictMode>
 );
 
